@@ -2,7 +2,7 @@
 
 Hackathon: **Heads Up: Even Realities Hackathon** (DoraHacks)
 Track: **Messaging & News** (also eligible: Best Telegram integration)
-Repo: push `glance-telegram/` to a public GitHub repo (see "Steps for aa" below)
+Repo: https://github.com/anggapandawa/glancechat (public, pushed 28 Nov 2026)
 
 ## Short description (paste into DoraHacks)
 
@@ -27,7 +27,7 @@ the free Even Hub simulator with no hardware and no setup.
 
 ## What to submit on DoraHacks
 
-1. **Public repo link** — GitHub repo containing `glance-telegram/`
+1. **Public repo link** — https://github.com/anggapandawa/glancechat
    (README explains setup).
 2. **Demo video (≤ 3 min)** — recorded in the Even Hub simulator or using
    the built-in phone-page preview; script in `DEMO_SCRIPT.md`.
