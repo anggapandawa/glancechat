@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlanceChat — Telegram for Even G2</title>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body { font-family: system-ui, -apple-system, sans-serif; margin: 0 auto; max-width: 720px; padding: 16px; line-height: 1.5; }
+      h1 { font-size: 1.4rem; margin: 0 0 4px; }
+      .sub { color: #666; margin: 0 0 16px; }
+      /* Monochrome-green glasses preview: 576x288, like the G2 lenses. */
+      .glasses-wrap { background: #031007; border-radius: 12px; padding: 14px; }
+      .glasses-bar { display: flex; justify-content: space-between; color: #39ff6a; font-size: 0.75rem; letter-spacing: 0.08em; margin-bottom: 8px; }
+      .glasses { background: #02180a; border: 1px solid #14532d; border-radius: 6px; color: #39ff6a; font-family: ui-monospace, Menlo, monospace; height: 288px; padding: 12px 16px; overflow: hidden; }
+      .glasses-title { font-size: 20px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .glasses-lines { font-size: 16px; white-space: pre-wrap; margin: 10px 0; min-height: 60px; }
+      .glasses-items { display: flex; flex-direction: column; gap: 6px; }
+      .glasses-item { background: transparent; border: 1px solid #39ff6a; color: #39ff6a; font-family: inherit; font-size: 15px; text-align: left; padding: 8px 10px; border-radius: 4px; cursor: pointer; }
+      .glasses-item:hover { background: #0a3d1c; }
+      .glasses-hint { font-size: 13px; opacity: 0.75; margin-top: 12px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+      button { cursor: pointer; padding: 8px 14px; border-radius: 8px; border: 1px solid #888; background: #f0f0f0; font-size: 0.95rem; }
+      @media (prefers-color-scheme: dark) { button { background: #222; color: #eee; border-color: #555; } }
+      .panel { border: 1px solid #ccc; border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+      .panel h2 { font-size: 1rem; margin: 0 0 8px; }
+      .panel p { margin: 6px 0; font-size: 0.92rem; }
+      input[type="password"], input[type="text"] { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #888; font-size: 0.95rem; }
+      #log { background: #111; color: #9f9; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; height: 140px; overflow-y: auto; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+      code { background: #eee; padding: 1px 5px; border-radius: 4px; }
+      @media (prefers-color-scheme: dark) { code { background: #333; } }
+    </style>
+  </head>
+  <body>
+    <h1>GlanceChat</h1>
+    <p class="sub">Telegram unread digest for Even Realities G2 — Heads Up Hackathon, Messaging &amp; News track.</p>
+
+    <div class="glasses-wrap">
+      <div class="glasses-bar"><span>EVEN G2 &middot; 576 &times; 288</span><span id="mode-badge">PREVIEW - DEMO</span></div>
+      <div class="glasses" id="glasses" aria-label="Glasses preview">
+        <div class="glasses-title" id="glasses-title">Loading...</div>
+        <div class="glasses-lines" id="glasses-lines"></div>
+        <div class="glasses-items" id="glasses-items"></div>
+        <div class="glasses-hint" id="glasses-hint"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-back" type="button">Back to digest</button>
+      <button id="btn-reply" type="button">Reply (menu)</button>
+      <button id="btn-refresh" type="button">Refresh</button>
+      <button id="btn-doubletap" type="button">Double-tap</button>
+      <button id="btn-hold" type="button">Hold to talk (long-press)</button>
+    </div>
+
+    <div class="panel">
+      <h2>Telegram connection (optional)</h2>
+      <p>Demo mode works with no setup. For live data, create a bot with <code>@BotFather</code>, add it to the chats you want to follow, and paste its token here. The token is stored only in this browser's localStorage — it is never committed to the repo.</p>
+      <input id="bot-token" type="password" placeholder="123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11" autocomplete="off" />
+      <div class="controls">
+        <button id="btn-save-token" type="button">Save token &amp; go live</button>
+        <button id="btn-demo" type="button">Use demo data</button>
+      </div>
+      <p>Note: the Telegram Bot API only sees messages sent to the bot (or groups the bot joined). A full personal-inbox digest needs a Telegram user client — see README.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Event log</h2>
+      <pre id="log"></pre>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
